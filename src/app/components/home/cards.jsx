@@ -8,7 +8,7 @@ import { usePreferences } from "../Preferences";
 import { spotlight } from "../spotlight";
 import { education, experience, links, stack } from "../../data/profile";
 import { featuredProjects, projects } from "../../data/projects";
-import { recommendations } from "../../data/recommendations";
+import { contextOf, recommendations } from "../../data/recommendations";
 import { audiovisualprojects } from "../../data/videos";
 import { copy } from "./copy";
 
@@ -201,7 +201,7 @@ export function QuoteCard() {
           “{excerpt}”
         </span>
         <span className="card-foot">
-          <strong>{item.name}</strong> · {item.projectName}
+          <strong>{item.name}</strong> · {contextOf(item, language)}
         </span>
       </button>
       {open && (

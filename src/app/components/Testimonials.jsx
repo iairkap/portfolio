@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { recommendations } from "../data/recommendations";
+import { contextOf, recommendations } from "../data/recommendations";
 import { usePreferences } from "./Preferences";
 
 export default function Testimonials({ start = 0 }) {
@@ -29,7 +29,7 @@ export default function Testimonials({ start = 0 }) {
       <figcaption>
         <span>
           <strong>{item.name}</strong>
-          <span className="muted"> · {item.projectName}</span>
+          <span className="muted"> · {contextOf(item, language)}</span>
         </span>
         <span className="arrows">
           <button type="button" onClick={() => move(-1)} aria-label={language === "ES" ? "Anterior" : "Previous"}>
