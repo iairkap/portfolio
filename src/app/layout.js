@@ -50,7 +50,7 @@ export const viewport = {
 };
 
 // Aplica el tema guardado antes del primer pintado
-const themeScript = `try{var d=document.documentElement;d.dataset.theme=localStorage.getItem("theme")||"dark";d.dataset.motion=localStorage.getItem("motion")||(matchMedia("(prefers-reduced-motion: reduce)").matches?"off":"on")}catch(e){}`;
+const themeScript = `try{var d=document.documentElement;d.lang=(localStorage.getItem("language")||"ES").toLowerCase();d.dataset.theme=localStorage.getItem("theme")||"dark";d.dataset.motion=localStorage.getItem("motion")||(matchMedia("(prefers-reduced-motion: reduce)").matches?"off":"on")}catch(e){}`;
 
 export default function RootLayout({ children }) {
   return (

@@ -227,42 +227,4 @@ export const proyectosWebs = [
     demo: "https://beyondtik.vercel.app",
     github: "https://github.com/iairkap/marketing-israel-iair",
   },
-  {
-    name: "Talent Tech Hub",
-    picture:
-      "https://firebasestorage.googleapis.com/v0/b/real-cover.appspot.com/o/iair%2FTalentTech.jpeg?alt=media&token=95aa054b-6b04-4fdd-aee4-ff9d00c3fb1d",
-    textExplainEn: `At Soy Henry's bootcamp, I spearheaded a team to build a platform connecting Israeli startups with Latin American talent, addressing a global need. I fostered a collaborative environment, coordinated tasks, and kept our vision intact. We used various technologies like Next.js, Prisma, Vercel, and others for efficient development. The project was a testament to our skills, teamwork, and embodies Soy Henry's ethos of continuous learning and growth.`,
-    stack: ["Next Js", "Prisma"],
-    backgroundContainer: "#3D3272",
-    textColor: "#FFFFFF", // Texto blanco para fondo púrpura oscuro
-    demo: "https://tech-talent-hub-actual-git-develop-equipo3henry.vercel.app/",
-    github: "https://github.com/iairkap/tech-talent-hub-actual",
-    textExplainEs: `
-    En el bootcamp de Soy Henry, lideré un equipo para construir una plataforma que conecta startups israelíes con talento latinoamericano, abordando una necesidad global. Fomenté un ambiente colaborativo, coordiné tareas y mantuve nuestra visión intacta. Utilizamos diversas tecnologías como Next.js, Prisma, Vercel y otras para un desarrollo eficiente. El proyecto fue una prueba de nuestras habilidades y trabajo en equipo, y encarna el espíritu de Soy Henry de aprendizaje y crecimiento continuo.`,
-  },
-  {
-    name: "Pokedex",
-    picture:
-      "https://firebasestorage.googleapis.com/v0/b/real-cover.appspot.com/o/pokemon.png?alt=media&token=4d6a0d06-07a9-4648-9748-5667d85b841f",
-    textExplainEn: `
-      As a part of my journey at Soy Henry, I built a detailed PokeDex application, leveraging a Pokemon API to incorporate various interactive features.
-
-      The application offers an ability to filter Pokemon by type, sort them by attack strength or name, and even create new Pokemon.
-      
-      Utilizing React.js, we built a dynamic and user-friendly interface. CSS was used for styling, creating an engaging user experience. Our database of choice was PostgreSQL, which securely stored all Pokemon data. Sequelize.js served as our ORM for efficient database interaction. The backbone of our application was built with Node.js & Express.js, managing communication between the frontend and the database.
-      
-      Creating this PokeDex was an exciting blend of my passions for Pokemon and web development, pushing my technical abilities to new heights.
-      `,
-    stack: ["React", "Node Js", "Express Js", "PostgreSQL"],
-    backgroundContainer: "#725032",
-    textColor: "#FFFFFF", // Texto blanco para fondo marrón oscuro
-    github: "https://github.com/iairkap/proyecto-individual-soy-henry-Pokemon-",
-    textExplainEs: `Como parte de mi trayectoria en Soy Henry, construí una detallada aplicación de PokeDex, aprovechando una API de Pokémon para incorporar diversas funciones interactivas.
-
-    La aplicación ofrece la posibilidad de filtrar Pokémon por tipo, ordenarlos por fuerza de ataque o nombre, e incluso crear nuevos Pokémon.
-    
-    Utilizando React.js, creamos una interfaz dinámica y amigable para el usuario. CSS se utilizó para el estilo, creando una experiencia atractiva para el usuario. Nuestra base de datos elegida fue PostgreSQL, que almacenó de forma segura todos los datos de Pokémon. Sequelize.js sirvió como nuestro ORM para una interacción eficiente con la base de datos. El corazón de nuestra aplicación fue construido con Node.js y Express.js, gestionando la comunicación entre el frontend y la base de datos.
-    
-    Crear esta PokeDex fue una emocionante combinación de mis pasiones por Pokémon y el desarrollo web, llevando mis habilidades técnicas a nuevas alturas.`,
-  },
 ];

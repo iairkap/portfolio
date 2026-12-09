@@ -110,23 +110,17 @@ const meta = {
     role: "Frontend",
     tagline: { ES: "Landing bilingüe en Astro.", EN: "Bilingual Astro landing page." },
   },
-  "Talent Tech Hub": {
-    role: "Team lead",
-    tagline: { ES: "Proyecto final de Soy Henry.", EN: "Soy Henry final project." },
-  },
-  Pokedex: {
-    role: "Full Stack",
-    tagline: { ES: "Proyecto individual de Soy Henry.", EN: "Soy Henry solo project." },
-  },
 };
 
 const order = Object.keys(meta);
+const slugify = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 export const projects = [agip, ...proyectFrontBackSplit, ...proyectosWebs]
   .map((project) => {
     const cover = covers[project.name];
     return {
       ...project,
+      slug: slugify(project.name),
       ...meta[project.name],
       ...caseStudies[project.name],
       ...(cover && { cover, picture: undefined }),
@@ -136,3 +130,5 @@ export const projects = [agip, ...proyectFrontBackSplit, ...proyectosWebs]
 
 export const featuredProjects = projects.filter((p) => p.featured);
 export const otherProjects = projects.filter((p) => !p.featured);
+
+export const projectBySlug = (slug) => projects.find((project) => project.slug === slug);

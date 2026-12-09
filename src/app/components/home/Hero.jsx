@@ -43,6 +43,11 @@ export default function Hero() {
         {t.hello} <span className="shine">Iair Kaplun</span>
       </h1>
       <p className="lead">{t.pitch}</p>
+      <ul className="proof">
+        {t.proof.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
       <div className="actions">
         <Link className="button primary" href="/projects">
           {t.seeProjects}

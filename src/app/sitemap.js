@@ -1,5 +1,13 @@
+import { projects } from "./data/projects";
+
+const site = "https://iairkaplun.com.ar";
+
 export default function sitemap() {
-  return ["", "/projects", "/audiovisual"].map((path) => ({
-    url: `https://iairkaplun.com.ar${path}`,
-  }));
+  const lastModified = new Date();
+  return [
+    "",
+    "/projects",
+    "/audiovisual",
+    ...projects.map(({ slug }) => `/projects/${slug}`),
+  ].map((path) => ({ url: `${site}${path}`, lastModified }));
 }

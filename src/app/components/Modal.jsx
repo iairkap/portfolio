@@ -1,9 +1,11 @@
 "use client";
 import { useEffect, useRef } from "react";
+import { usePreferences } from "./Preferences";
 
 /** Modal sobre <dialog>: foco, Escape y fondo los resuelve el navegador */
 export default function Modal({ onClose, label, className = "", children }) {
   const ref = useRef(null);
+  const { language } = usePreferences();
 
   useEffect(() => {
     const dialog = ref.current;
@@ -27,7 +29,7 @@ export default function Modal({ onClose, label, className = "", children }) {
       <div className="modal-body">
         <button type="button" className="modal-close" onClick={() => ref.current.close()}>
           <span aria-hidden="true">✕</span>
-          <span className="sr-only">Cerrar / Close</span>
+          <span className="sr-only">{language === "ES" ? "Cerrar" : "Close"}</span>
         </button>
         {children}
       </div>

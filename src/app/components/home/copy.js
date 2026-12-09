@@ -3,13 +3,20 @@ export const copy = {
     available: "Disponible para contratar",
     hello: "Hola, soy",
     pitch:
-      "Desarrollador Frontend y Full Stack. Construyo aplicaciones web para GovTech, pharma, fintech y e-commerce, con ojo de director de fotografía para el detalle.",
+      "Desarrollo frontend y full stack, y vengo del cine. Me quedó una manía: no me alcanza con que algo funcione, tiene que dar gusto usarlo. Hoy migro los portales de AGIP de Vue 2 a Next.js sin que el servicio pare un solo día.",
+    proof: [
+      "Innovatio: CSS −60% con un sistema de componentes",
+      "Viseven: librería usada por varias marcas pharma",
+      "Siemens · Seeking Alpha: spots y motion graphics",
+    ],
     seeProjects: "Ver proyectos",
     aboutTitle: ["Ingeniero de software", "Diseñador audiovisual"],
     aboutText:
       "Estudié Dirección de Fotografía en la Universidad del Cine y curso Ingeniería en Informática en UADE. Hoy migro a Next.js los portales públicos de AGIP.",
     now: "Ahora",
     fullExperience: "Ver experiencia completa",
+    talk: "Hablemos de tu proyecto",
+    back: "← Proyectos",
     years: "años de experiencia",
     english: "Inglés · EF SET",
     work: "Proyectos",
@@ -28,13 +35,20 @@ export const copy = {
     available: "Available to hire",
     hello: "Hi, I'm",
     pitch:
-      "Frontend & Full Stack Developer. I build web applications for GovTech, pharma, fintech and e-commerce, with a cinematographer's eye for detail.",
+      "I build frontend and full stack products, and I come from film school. It left me with a habit: it's not enough for something to work, it has to be a pleasure to use. Right now I'm moving AGIP's portals from Vue 2 to Next.js without a single day of downtime.",
+    proof: [
+      "Innovatio: CSS −60% with a component system",
+      "Viseven: library used across several pharma brands",
+      "Siemens · Seeking Alpha: commercials and motion graphics",
+    ],
     seeProjects: "See projects",
     aboutTitle: ["Software Engineer", "Audiovisual Designer"],
     aboutText:
       "I studied Cinematography at Universidad del Cine and I'm now studying Computer Engineering at UADE. Today I'm migrating AGIP's public portals to Next.js.",
     now: "Now",
     fullExperience: "See full experience",
+    talk: "Let's talk about your project",
+    back: "← Projects",
     years: "years of experience",
     english: "English · EF SET",
     work: "Projects",

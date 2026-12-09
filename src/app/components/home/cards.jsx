@@ -6,7 +6,7 @@ import ProjectVisual from "../ProjectVisual";
 import Testimonials from "../Testimonials";
 import { usePreferences } from "../Preferences";
 import { spotlight } from "../spotlight";
-import { education, experience, links, stack } from "../../data/profile";
+import { experience, links, stack } from "../../data/profile";
 import { featuredProjects, projects } from "../../data/projects";
 import { contextOf, recommendations } from "../../data/recommendations";
 import { audiovisualprojects } from "../../data/videos";
@@ -68,52 +68,12 @@ export function AboutCard() {
   );
 }
 
-function ExperienceModal({ onClose }) {
-  const { t, language } = useCopy();
-  return (
-    <Modal onClose={onClose} label={t.experience}>
-      <div className="detail-content">
-        <h2>{t.experience}</h2>
-        <ol className="timeline">
-          {experience.map((job) => (
-            <li key={job.company}>
-              <p className="muted">{job.period[language]}</p>
-              <div>
-                <h3>
-                  {job.company} <span className="muted">· {job.role}</span>
-                </h3>
-                <p>{job.summary[language]}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-        <p className="eyebrow">{t.education}</p>
-        <ul className="plain">
-          {education.map((item) => (
-            <li key={item.place}>
-              {item.title[language]} · {item.place}{" "}
-              <span className="muted">({item.period[language]})</span>
-            </li>
-          ))}
-        </ul>
-        <p className="muted">{t.languages}</p>
-      </div>
-    </Modal>
-  );
-}
-
 export function NowCard() {
   const { t } = useCopy();
-  const [open, setOpen] = useState(false);
   const current = experience.filter((job) => job.period.EN.includes("Present"));
   return (
     <>
-      <button
-        type="button"
-        className="glass glow card b-now"
-        onClick={() => setOpen(true)}
-        onPointerMove={spotlight}
-      >
+      <a href="#experience" className="glass glow card b-now" onPointerMove={spotlight}>
         <span className="card-label">{t.now}</span>
         <Arrow />
         <span className="now-list">
@@ -124,9 +84,8 @@ export function NowCard() {
             </span>
           ))}
         </span>
-        <span className="card-foot">{t.fullExperience}</span>
-      </button>
-      {open && <ExperienceModal onClose={() => setOpen(false)} />}
+        <span className="card-foot">{t.fullExperience} ↓</span>
+      </a>
     </>
   );
 }
@@ -293,6 +252,9 @@ export function ContactCard() {
           LinkedIn
         </a>
       </div>
+      <a className="contact-mail" href={`mailto:${links.email}`}>
+        {links.email}
+      </a>
     </article>
   );
 }

@@ -148,20 +148,4 @@ export const caseStudies = {
       ),
     ],
   },
-  "Talent Tech Hub": {
-    sections: [
-      about(
-        "Proyecto final del bootcamp Soy Henry: una plataforma que conecta startups israelíes con talento latinoamericano. Lideré al equipo: organicé las tareas, coordiné las entregas y cuidé la visión del producto. Hecho con Next.js, Prisma y Vercel.",
-        "Final project of the Soy Henry bootcamp: a platform connecting Israeli startups with Latin American talent. I led the team: organized tasks, coordinated deliveries and kept the product vision. Built with Next.js, Prisma and Vercel."
-      ),
-    ],
-  },
-  Pokedex: {
-    sections: [
-      about(
-        "Proyecto individual de Soy Henry: una Pokédex con filtros por tipo, orden por ataque o nombre y creación de Pokémon propios. React en el front, Node.js y Express en el backend, y PostgreSQL con Sequelize.",
-        "Soy Henry solo project: a Pokédex with filters by type, sorting by attack or name and custom Pokémon creation. React on the front end, Node.js and Express on the backend, and PostgreSQL with Sequelize."
-      ),
-    ],
-  },
 };

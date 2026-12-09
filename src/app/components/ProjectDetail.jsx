@@ -1,7 +1,9 @@
 "use client";
 import { useState } from "react";
 import ProjectVisual from "./ProjectVisual";
-import Modal from "./Modal";
+import Link from "next/link";
+import { links } from "../data/profile";
+import { copy } from "./home/copy";
 import { usePreferences } from "./Preferences";
 
 function getSections(project, language) {
@@ -22,20 +24,24 @@ function getSections(project, language) {
   ];
 }
 
-export default function ProjectDetail({ project, onClose }) {
+export default function ProjectDetail({ project }) {
   const { language } = usePreferences();
   const [tab, setTab] = useState(0);
   const sections = getSections(project, language);
   const section = sections[tab];
+  const t = copy[language];
 
   return (
-    <Modal onClose={onClose} label={project.name}>
+    <article className="project-page">
+      <Link href="/projects" className="back-link">
+        {t.back}
+      </Link>
       <div className="detail-media" style={{ background: project.backgroundContainer }}>
         <ProjectVisual project={project} sizes="(max-width: 760px) 100vw, 720px" />
       </div>
       <div className="detail-content">
         <p className="eyebrow">{project.role}</p>
-        <h2>{project.name}</h2>
+        <h1>{project.name}</h1>
         <p className="lead">{project.tagline[language]}</p>
 
         {sections.length > 1 && (
@@ -75,7 +81,12 @@ export default function ProjectDetail({ project, onClose }) {
             )}
           </div>
         )}
+        <div className="actions">
+          <a className="button primary" href={`mailto:${links.email}`}>
+            {t.talk}
+          </a>
+        </div>
       </div>
-    </Modal>
+    </article>
   );
 }

@@ -1,19 +1,17 @@
 "use client";
-import { useState } from "react";
+import Link from "next/link";
 import { usePreferences } from "./Preferences";
-import ProjectDetail from "./ProjectDetail";
 import ProjectVisual from "./ProjectVisual";
 import { spotlight } from "./spotlight";
 
-function ProjectCard({ project, onOpen, compact, preload }) {
+function ProjectCard({ project, compact, preload }) {
   const { language } = usePreferences();
   const tech = project.stack || project.stackFront || [];
 
   return (
-    <button
-      type="button"
+    <Link
+      href={`/projects/${project.slug}`}
       className={`project glass glow tilt ${compact ? "project-compact" : ""}`}
-      onClick={() => onOpen(project)}
       onPointerMove={spotlight}
     >
       <span className="project-media" style={{ background: project.backgroundContainer }}>
@@ -37,13 +35,11 @@ function ProjectCard({ project, onOpen, compact, preload }) {
           </span>
         )}
       </span>
-    </button>
+    </Link>
   );
 }
 
 export default function ProjectGallery({ projects, compact = false, preloadFirst = false }) {
-  const [selected, setSelected] = useState(null);
-
   return (
     <>
       <div className={compact ? "grid-compact" : "grid-featured"}>
@@ -53,11 +49,9 @@ export default function ProjectGallery({ projects, compact = false, preloadFirst
             project={project}
             compact={compact}
             preload={preloadFirst && index === 0}
-            onOpen={setSelected}
           />
         ))}
       </div>
-      {selected && <ProjectDetail project={selected} onClose={() => setSelected(null)} />}
     </>
   );
 }

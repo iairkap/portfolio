@@ -9,6 +9,9 @@ const nav = [
   { href: "/audiovisual", ES: "Audiovisual", EN: "Audiovisual" },
 ];
 
+const isCurrent = (pathname, href) =>
+  href === "/" ? pathname === "/" : pathname.startsWith(href);
+
 export default function Header() {
   const pathname = usePathname();
   const { language, theme, motion, toggleLanguage, toggleTheme, toggleMotion } = usePreferences();
@@ -21,7 +24,7 @@ export default function Header() {
           <Link
             key={item.href}
             href={item.href}
-            aria-current={pathname === item.href ? "page" : undefined}
+            aria-current={isCurrent(pathname, item.href) ? "page" : undefined}
           >
             {item[language]}
           </Link>
