@@ -30,7 +30,7 @@
   --panel: #fbfaf8;
   --text: #141a24;
   --muted: #5d6677;
-  --accent: #e8590c;
+  --accent: #c2410c;
   --accent-2: #d6336c;
   --on-accent: #ffffff;
   --glass-1: rgba(255, 255, 255, 0.85);
@@ -263,7 +263,7 @@ button {
 }
 
 .hero > * {
-  animation: rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: slide-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 .hero > :nth-child(2) {
@@ -952,7 +952,10 @@ button {
   background: #000;
 }
 
+.video-card img,
 .video-card video {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -960,6 +963,7 @@ button {
 
 .video-card span {
   position: absolute;
+  z-index: 1;
   inset: auto 0 0;
   padding: 2rem 1rem 0.75rem;
   font-size: 0.9rem;
@@ -1134,14 +1138,17 @@ button {
 }
 
 .reveal {
-  transition:
-    opacity 0.8s,
-    transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .reveal-hidden {
-  opacity: 0;
-  transform: translateY(28px);
+  transform: translateY(40px) scale(0.98);
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateY(16px);
+  }
 }
 
 @keyframes rise {
@@ -1225,8 +1232,14 @@ button {
     gap: 0.25rem;
   }
 
-  .nav a {
-    padding-inline: 0.6rem;
+  .nav a,
+  .toggles button {
+    padding-inline: 0.5rem;
+    font-size: 0.82rem;
+  }
+
+  .header {
+    width: calc(100% - 1rem);
   }
 
   .modal {
@@ -1243,6 +1256,13 @@ button {
   from {
     transform: translateY(100%);
   }
+}
+
+:root[data-motion="off"] *,
+:root[data-motion="off"] *::before,
+:root[data-motion="off"] *::after {
+  animation: none !important;
+  transition: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

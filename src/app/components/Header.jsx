@@ -11,7 +11,8 @@ const nav = [
 
 export default function Header() {
   const pathname = usePathname();
-  const { language, theme, toggleLanguage, toggleTheme } = usePreferences();
+  const { language, theme, motion, toggleLanguage, toggleTheme, toggleMotion } = usePreferences();
+  const es = language === "ES";
 
   return (
     <header className="header glass">
@@ -30,16 +31,25 @@ export default function Header() {
         <button
           type="button"
           onClick={toggleLanguage}
-          aria-label={language === "ES" ? "Switch to English" : "Cambiar a español"}
+          aria-label={es ? "EN, switch to English" : "ES, cambiar a español"}
         >
           {language === "ES" ? "EN" : "ES"}
         </button>
         <button
           type="button"
           onClick={toggleTheme}
-          aria-label={language === "ES" ? "Cambiar tema" : "Toggle theme"}
+          aria-label={es ? "Cambiar tema" : "Toggle theme"}
         >
           {theme === "dark" ? "☀" : "☾"}
+        </button>
+        <button
+          type="button"
+          onClick={toggleMotion}
+          aria-pressed={motion === "off"}
+          aria-label={es ? "Pausar animaciones" : "Pause animations"}
+          title={es ? "Pausar animaciones" : "Pause animations"}
+        >
+          {motion === "on" ? "❚❚" : "▶"}
         </button>
       </div>
     </header>

@@ -37,16 +37,24 @@ const usePreference = (key, fallback) =>
     () => fallback
   );
 
+// Sin preferencia guardada, respeta "reducir movimiento" del sistema
+const systemMotion = () =>
+  typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ? "off"
+    : "on";
+
 const PreferencesContext = createContext(null);
 
 export function PreferencesProvider({ children }) {
   const language = usePreference("language", "ES");
   const theme = usePreference("theme", "dark");
+  const motion = usePreference("motion", systemMotion());
 
   useEffect(() => {
     document.documentElement.lang = language.toLowerCase();
     document.documentElement.dataset.theme = theme;
-  }, [language, theme]);
+    document.documentElement.dataset.motion = motion;
+  }, [language, theme, motion]);
 
   const toggleLanguage = useCallback(
     () => write("language", language === "ES" ? "EN" : "ES"),
@@ -57,8 +65,12 @@ export function PreferencesProvider({ children }) {
     [theme]
   );
 
+  const toggleMotion = useCallback(() => write("motion", motion === "on" ? "off" : "on"), [motion]);
+
   return (
-    <PreferencesContext.Provider value={{ language, theme, toggleLanguage, toggleTheme }}>
+    <PreferencesContext.Provider
+      value={{ language, theme, motion, toggleLanguage, toggleTheme, toggleMotion }}
+    >
       {children}
     </PreferencesContext.Provider>
   );

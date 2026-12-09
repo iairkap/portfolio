@@ -11,18 +11,37 @@ const montserrat = Montserrat({
   variable: "--font-montserrat",
 });
 
-const title = "Iair Kaplun | Full Stack Developer";
+import { links, stack } from "./data/profile";
+
+const site = "https://iairkaplun.com.ar";
+const title = "Iair Kaplun | Frontend & Full Stack Developer";
 const description =
-  "Portfolio de Iair Kaplun: desarrollo web con React, Next.js y Vue, y trabajo audiovisual.";
+  "Iair Kaplun, desarrollador Frontend y Full Stack en Buenos Aires. React, Next.js, Vue y TypeScript para GovTech, pharma, fintech y e-commerce.";
 
 export const metadata = {
-  metadataBase: new URL("https://iairkaplun.com.ar"),
-  title,
+  metadataBase: new URL(site),
+  title: { default: title, template: "%s | Iair Kaplun" },
   description,
-  authors: [{ name: "Iair Kaplun" }],
+  authors: [{ name: "Iair Kaplun", url: site }],
+  alternates: { canonical: "/" },
   openGraph: { title, description, url: "/", siteName: "Iair Kaplun", locale: "es_AR", type: "website" },
   twitter: { card: "summary_large_image", title, description },
 };
+
+// Datos estructurados para que los buscadores identifiquen a la persona
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Iair Kaplun",
+  url: site,
+  jobTitle: "Frontend & Full Stack Developer",
+  worksFor: { "@type": "Organization", name: "América Virtual" },
+  alumniOf: { "@type": "CollegeOrUniversity", name: "Universidad del Cine" },
+  address: { "@type": "PostalAddress", addressLocality: "Buenos Aires", addressCountry: "AR" },
+  sameAs: [links.github, links.linkedin],
+  knowsAbout: stack,
+};
+const personJson = JSON.stringify(person).replace(/</g, "\\u003c");
 
 export const viewport = {
   width: "device-width",
@@ -31,13 +50,14 @@ export const viewport = {
 };
 
 // Aplica el tema guardado antes del primer pintado
-const themeScript = `try{document.documentElement.dataset.theme=localStorage.getItem("theme")||"dark"}catch(e){}`;
+const themeScript = `try{var d=document.documentElement;d.dataset.theme=localStorage.getItem("theme")||"dark";d.dataset.motion=localStorage.getItem("motion")||(matchMedia("(prefers-reduced-motion: reduce)").matches?"off":"on")}catch(e){}`;
 
 export default function RootLayout({ children }) {
   return (
     <html lang="es" data-theme="dark" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: personJson }} />
       </head>
       <body className={`${inter.variable} ${montserrat.variable}`}>
         <div className="aurora" aria-hidden="true" />

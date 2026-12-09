@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Image from "next/image";
 import Modal from "../components/Modal";
 import { usePreferences } from "../components/Preferences";
 import { spotlight } from "../components/spotlight";
@@ -15,8 +16,37 @@ const clients = {
 const showreel = videos.find((video) => video.id === 4);
 const rest = videos.filter((video) => video !== showreel);
 
-// #t=3 evita que la miniatura sea el primer fotograma negro
-const preview = (video) => `${video.videoLink}#t=3`;
+const poster = (video) => `/posters/${video.id}.webp`;
+
+/** Miniatura liviana; el video solo se descarga al pasar el mouse o al abrirlo */
+function VideoCard({ video, onOpen, eager }) {
+  const { motion } = usePreferences();
+  const [preview, setPreview] = useState(false);
+  return (
+    <button
+      type="button"
+      className="video-card glass glow tilt"
+      onClick={() => onOpen(video)}
+      onPointerMove={spotlight}
+      onPointerEnter={(e) => e.pointerType === "mouse" && motion === "on" && setPreview(true)}
+      onPointerLeave={() => setPreview(false)}
+    >
+      <Image src={poster(video)} alt="" fill sizes="(max-width: 700px) 100vw, 380px" preload={eager} />
+      {preview && (
+        <video
+          src={`${video.videoLink}#t=3`}
+          autoPlay
+          muted
+          loop
+          playsInline
+          tabIndex={-1}
+          aria-hidden="true"
+        />
+      )}
+      <span>{video.title.trim()}</span>
+    </button>
+  );
+}
 
 export default function Audiovisual() {
   const { language } = usePreferences();
@@ -30,17 +60,20 @@ export default function Audiovisual() {
       <section className="page-title">
         <h1>Audiovisual</h1>
         <p className="lead">
-          {es ? "Spots, motion graphics y documentales." : "Commercials, motion graphics and documentaries."}
+          {es
+            ? "Spots, motion graphics y documentales."
+            : "Commercials, motion graphics and documentaries."}
         </p>
       </section>
 
       <video
         className="showreel"
-        src={preview(showreel)}
+        src={showreel.videoLink}
+        poster={poster(showreel)}
         aria-label={showreel.title}
         controls
         playsInline
-        preload="metadata"
+        preload="none"
       />
 
       <section>
@@ -49,25 +82,19 @@ export default function Audiovisual() {
             {es ? "Todos" : "All"}
           </button>
           {Object.entries(clients).map(([id, name]) => (
-            <button key={id} type="button" aria-pressed={client === id} onClick={() => setClient(id)}>
+            <button
+              key={id}
+              type="button"
+              aria-pressed={client === id}
+              onClick={() => setClient(id)}
+            >
               {name}
             </button>
           ))}
         </div>
         <div className="grid-videos">
-          {visible.map((video) => (
-            <button
-              key={video.id}
-              type="button"
-              className="video-card glass glow tilt"
-              onClick={() => setPlaying(video)}
-              onPointerMove={spotlight}
-              onPointerEnter={(e) => e.pointerType === "mouse" && e.currentTarget.querySelector("video").play().catch(() => {})}
-              onPointerLeave={(e) => e.currentTarget.querySelector("video").pause()}
-            >
-              <video src={preview(video)} muted playsInline preload="metadata" tabIndex={-1} />
-              <span>{video.title.trim()}</span>
-            </button>
+          {visible.map((video, index) => (
+            <VideoCard key={video.id} video={video} onOpen={setPlaying} eager={index < 3} />
           ))}
         </div>
       </section>

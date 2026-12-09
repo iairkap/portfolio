@@ -17,17 +17,29 @@ const useCopy = () => {
   return { t: copy[language], language };
 };
 
-// Cambia de elemento cada `ms` mientras `active` sea verdadero
+// Cambia de elemento cada `ms`. Se detiene con la pausa global (WCAG 2.2.2),
+// mientras el puntero o el foco están sobre la card, o si `active` es falso.
 function useRotation(length, ms, active = true) {
+  const { motion } = usePreferences();
   const [index, setIndex] = useState(0);
+  const [held, setHeld] = useState(false);
+  const running = active && !held && motion === "on";
+
   useEffect(() => {
-    if (!active) {
+    if (!running) {
       return;
     }
     const id = setInterval(() => setIndex((n) => (n + 1) % length), ms);
     return () => clearInterval(id);
-  }, [length, ms, active]);
-  return index;
+  }, [length, ms, running]);
+
+  const hold = {
+    onPointerEnter: () => setHeld(true),
+    onPointerLeave: () => setHeld(false),
+    onFocus: () => setHeld(true),
+    onBlur: () => setHeld(false),
+  };
+  return [index, hold];
 }
 
 const Arrow = () => (
@@ -79,7 +91,8 @@ function ExperienceModal({ onClose }) {
         <ul className="plain">
           {education.map((item) => (
             <li key={item.place}>
-              {item.title[language]} · {item.place} <span className="muted">({item.period[language]})</span>
+              {item.title[language]} · {item.place}{" "}
+              <span className="muted">({item.period[language]})</span>
             </li>
           ))}
         </ul>
@@ -95,7 +108,12 @@ export function NowCard() {
   const current = experience.filter((job) => job.period.EN.includes("Present"));
   return (
     <>
-      <button type="button" className="glass glow card b-now" onClick={() => setOpen(true)} onPointerMove={spotlight}>
+      <button
+        type="button"
+        className="glass glow card b-now"
+        onClick={() => setOpen(true)}
+        onPointerMove={spotlight}
+      >
         <span className="card-label">{t.now}</span>
         <Arrow />
         <span className="now-list">
@@ -113,7 +131,6 @@ export function NowCard() {
   );
 }
 
-
 export function YearsCard() {
   const { t } = useCopy();
   return (
@@ -127,7 +144,13 @@ export function YearsCard() {
 export function EnglishCard() {
   const { t } = useCopy();
   return (
-    <a className="glass glow card stat" href={links.english} target="_blank" rel="noreferrer" onPointerMove={spotlight}>
+    <a
+      className="glass glow card stat"
+      href={links.english}
+      target="_blank"
+      rel="noreferrer"
+      onPointerMove={spotlight}
+    >
       <strong>C2</strong>
       <span>{t.english}</span>
     </a>
@@ -136,10 +159,10 @@ export function EnglishCard() {
 
 export function WorkCard() {
   const { t, language } = useCopy();
-  const index = useRotation(featuredProjects.length, 3500);
+  const [index, hold] = useRotation(featuredProjects.length, 3500);
   const current = featuredProjects[index];
   return (
-    <Link href="/projects" className="glass glow card b-work" onPointerMove={spotlight}>
+    <Link href="/projects" className="glass glow card b-work" onPointerMove={spotlight} {...hold}>
       <span className="slides" aria-hidden="true">
         {featuredProjects.map((project, n) => (
           <span key={project.name} className={`slide ${n === index ? "is-active" : ""}`}>
@@ -164,7 +187,12 @@ const showreel = audiovisualprojects.find((video) => video.id === 4);
 
 export function AvCard() {
   const { t } = useCopy();
-  const play = (e) => e.pointerType === "mouse" && e.currentTarget.querySelector("video").play().catch(() => {});
+  const play = (e) =>
+    e.pointerType === "mouse" &&
+    e.currentTarget
+      .querySelector("video")
+      .play()
+      .catch(() => {});
   return (
     <Link
       href="/audiovisual"
@@ -173,7 +201,16 @@ export function AvCard() {
       onPointerEnter={play}
       onPointerLeave={(e) => e.currentTarget.querySelector("video").pause()}
     >
-      <video src={`${showreel.videoLink}#t=3`} poster="/montaje.webp" muted loop playsInline preload="none" tabIndex={-1} aria-hidden="true" />
+      <video
+        src={`${showreel.videoLink}#t=3`}
+        poster="/montaje.webp"
+        muted
+        loop
+        playsInline
+        preload="none"
+        tabIndex={-1}
+        aria-hidden="true"
+      />
       <span className="play" aria-hidden="true">
         ▶
       </span>
@@ -188,13 +225,19 @@ export function AvCard() {
 export function QuoteCard() {
   const { t, language } = useCopy();
   const [open, setOpen] = useState(false);
-  const index = useRotation(recommendations.length, 6500, !open);
+  const [index, hold] = useRotation(recommendations.length, 6500, !open);
   const item = recommendations[index];
   const text = language === "ES" ? item.recomendacionEspañol : item.recomendacionIngles;
   const excerpt = text.length > 130 ? `${text.slice(0, text.lastIndexOf(" ", 120))}…` : text;
   return (
     <>
-      <button type="button" className="glass glow card b-quote" onClick={() => setOpen(true)} onPointerMove={spotlight}>
+      <button
+        type="button"
+        className="glass glow card b-quote"
+        onClick={() => setOpen(true)}
+        onPointerMove={spotlight}
+        {...hold}
+      >
         <span className="card-label">{t.quotes}</span>
         <Arrow />
         <span className="quote-text" key={`${index}-${language}`}>
