@@ -1,67 +1,51 @@
 import "./globals.css";
 import { Inter, Montserrat } from "next/font/google";
-import ReduxProvider from "./ReduxProvider";
-import { ErrorBoundary } from "./components";
+import Header from "./components/Header";
+import { PreferencesProvider } from "./components/Preferences";
 
-const inter = Inter({ 
-  subsets: ["latin"],
-  display: "swap", // Performance optimization
-});
-
+const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-inter" });
 const montserrat = Montserrat({
   subsets: ["latin"],
-  weight: ["700"], // Only bold for hero/headings - reduces font payload
+  weight: ["700", "800"],
   display: "swap",
   variable: "--font-montserrat",
 });
 
+const title = "Iair Kaplun | Full Stack Developer";
+const description =
+  "Portfolio de Iair Kaplun: desarrollo web con React, Next.js y Vue, y trabajo audiovisual.";
+
 export const metadata = {
-  title: "Iair Kaplun | Full Stack Developer & Audiovisual Designer",
-  description: "Portfolio of Iair Kaplun, a Full Stack Developer and Audiovisual Designer specializing in React, Next.js, and immersive web experiences.",
-  keywords: ["Full Stack Developer", "React", "Next.js", "Portfolio", "Web Design", "Audiovisual", "Frontend", "Backend"],
+  metadataBase: new URL("https://iairkaplun.com.ar"),
+  title,
+  description,
   authors: [{ name: "Iair Kaplun" }],
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-    },
-  },
-  openGraph: {
-    title: "Iair Kaplun | Full Stack Developer",
-    description: "Immersive portfolio showcasing web development and audiovisual projects.",
-    url: "https://iairkaplun.com.ar",
-    siteName: "Iair Kaplun Portfolio",
-    locale: "es_AR",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Iair Kaplun | Full Stack Developer",
-    description: "Check out my portfolio featuring web dev and audiovisual work.",
-  },
-  viewport: "width=device-width, initial-scale=1, shrink-to-fit=no",
+  openGraph: { title, description, url: "/", siteName: "Iair Kaplun", locale: "es_AR", type: "website" },
+  twitter: { card: "summary_large_image", title, description },
+};
+
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
   themeColor: "#050a0e",
 };
 
+// Aplica el tema guardado antes del primer pintado
+const themeScript = `try{document.documentElement.dataset.theme=localStorage.getItem("theme")||"dark"}catch(e){}`;
+
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="es" data-theme="dark" suppressHydrationWarning>
       <head>
-        {/* CRITICAL: Preconnect to Google Fonts */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        
-        {/* Recursos de imágenes */}
-        <link rel="dns-prefetch" href="https://firebasestorage.googleapis.com" />
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className={`${inter.className} ${montserrat.variable}`}>
-        <ReduxProvider>
-          <ErrorBoundary>{children}</ErrorBoundary>
-        </ReduxProvider>
+      <body className={`${inter.variable} ${montserrat.variable}`}>
+        <div className="aurora" aria-hidden="true" />
+        <PreferencesProvider>
+          <Header />
+          {children}
+        </PreferencesProvider>
       </body>
     </html>
   );
 }
-//

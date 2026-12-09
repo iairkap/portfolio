@@ -1,76 +1,30 @@
 "use client";
-import React from "react";
-import styles from "./projects.module.css";
-import prevArrow from "../../../public/prevArrow.svg";
-import Image from "next/image";
-import Link from "next/link";
+import ProjectGallery from "../components/ProjectGallery";
+import Reveal from "../components/Reveal";
+import { usePreferences } from "../components/Preferences";
+import { featuredProjects, otherProjects } from "../data/projects";
 
-import Card from "./cardpaginas";
-import { ErrorBoundary } from "../components";
-import { motion } from "framer-motion";
-import { setLanguage, selectLanguage } from "../redux";
-import { useSelector, useDispatch } from "react-redux";
-import { useTheme, useLanguage } from "../hooks";
+export default function Projects() {
+  const { language } = usePreferences();
+  const es = language === "ES";
 
-function Projects() {
-  const dispatch = useDispatch();
-  const language = useLanguage();
-  const darkMode = useTheme();
-
-  // Aplicar tema al body cuando se monta el componente
-  React.useEffect(() => {
-    const theme = darkMode ? "dark" : "light";
-    document.documentElement.className = theme; // html
-    document.body.className = theme; // body
-  }, [darkMode]);
-
-  const pageVariants = {
-    initial: { opacity: 0, scale: 0.9 },
-    in: { opacity: 1, scale: 1 },
-    out: { opacity: 0, scale: 1 },
-  };
-
-  const background = darkMode ? styles.backgroundDark : styles.backgroundLight;
-
-  const pageTransition = {
-    type: "tween",
-    ease: "anticipate",
-    duration: 0.5,
-  };
   return (
-    <ErrorBoundary>
-      <div className={background}>
-        <div className={styles.NoiseBackground}></div>
-
-        <motion.div
-          initial="initial"
-          animate="in"
-          exit="out"
-          variants={pageVariants}
-          transition={pageTransition}
-        >
-          <br />
-          <br />
-          <div className={styles.contenedorTitulo}>
-            <div className={styles.tituloba}>
-              <div className={styles.arrow}>
-                <Link href="/">
-                  <Image 
-                    src={prevArrow} 
-                    className={styles.Arrow} 
-                    alt="Back to home"
-                    style={{ color: darkMode ? '#ffffff' : '#000000' }}
-                  />
-                </Link>
-              </div>
-              <h1 className={styles.titulo}>{language === "ES" ? "PROYECTOS" : "PROJECTS"}</h1>{" "}
-            </div>
-          </div>
-          <Card />
-        </motion.div>
-      </div>
-    </ErrorBoundary>
+    <main className="page">
+      <section className="page-title">
+        <h1>{es ? "Proyectos" : "Projects"}</h1>
+        <p className="lead">
+          {es ? "Tocá cualquiera para ver qué hice." : "Open any of them to see what I did."}
+        </p>
+      </section>
+      <section>
+        <ProjectGallery projects={featuredProjects} preloadFirst />
+      </section>
+      <Reveal>
+        <section>
+          <h2>{es ? "Otros trabajos" : "Other work"}</h2>
+          <ProjectGallery projects={otherProjects} compact />
+        </section>
+      </Reveal>
+    </main>
   );
 }
-
-export default Projects;

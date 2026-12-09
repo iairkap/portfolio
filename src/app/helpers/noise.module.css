@@ -1,7 +1,0 @@
-.NoiseBackground {
-  background-image: url(../../../public/noise.svg);
-  background-size: cover;
-  background-position: center center;
-  opacity: 0.1;
-  z-index: 1000000000000000000000000000;
-}

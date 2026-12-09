@@ -1,9 +1,12 @@
 import js from "@eslint/js";
+import react from "eslint-plugin-react";
+import reactHooks from "eslint-plugin-react-hooks";
 
 export default [
   js.configs.recommended,
   {
     files: ["**/*.{js,jsx}"],
+    plugins: { react, "react-hooks": reactHooks },
     languageOptions: {
       ecmaVersion: "latest",
       sourceType: "module",
@@ -31,6 +34,11 @@ export default [
       },
     },
     rules: {
+      "react/jsx-uses-vars": "error",
+      "react/jsx-uses-react": "error",
+      "react-hooks/rules-of-hooks": "error",
+      "react-hooks/exhaustive-deps": "warn",
+
       // SOLID Principles
       "max-lines-per-function": ["warn", { max: 50, skipBlankLines: true, skipComments: true }],
       complexity: ["warn", 10],
